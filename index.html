@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Validator Pro - Regex-Based Email Validation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-envelope-circle-check"></i>
+                    <h1>Email Validator Pro</h1>
+                </div>
+                <p class="subtitle">Advanced Regex-Based Email Validation Tool</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Single Email Validation Section -->
+            <section class="validation-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-envelope"></i> Single Email Validation</h2>
+                    <p>Test individual email addresses with real-time regex validation</p>
+                </div>
+                
+                <div class="input-group">
+                    <label for="emailInput" class="input-label">Enter Email Address:</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="emailInput" class="email-input" 
+                               placeholder="e.g., user@example.com" autocomplete="email">
+                        <div class="input-status" id="inputStatus">
+                            <i class="fas fa-circle-notch fa-spin" style="display: none;"></i>
+                        </div>
+                    </div>
+                    <div class="validation-result" id="validationResult"></div>
+                </div>
+            </section>
+
+            <!-- Bulk Email Validation Section -->
+            <section class="validation-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> Bulk Email Validation</h2>
+                    <p>Validate multiple email addresses at once</p>
+                </div>
+                
+                <div class="bulk-validation">
+                    <div class="textarea-wrapper">
+                        <label for="bulkEmails" class="input-label">Enter Multiple Emails (one per line):</label>
+                        <textarea id="bulkEmails" class="bulk-textarea" 
+                                  placeholder="user1@example.com&#10;user2@test.org&#10;invalid-email&#10;user3@domain.net"
+                                  rows="6"></textarea>
+                    </div>
+                    <button id="validateBulk" class="btn btn-primary">
+                        <i class="fas fa-check-double"></i>
+                        Validate All Emails
+                    </button>
+                    <div id="bulkResults" class="bulk-results"></div>
+                </div>
+            </section>
+
+            <!-- Regex Pattern Tester Section -->
+            <section class="validation-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-code"></i> Regex Pattern Tester</h2>
+                    <p>Test custom regex patterns for email validation</p>
+                </div>
+                
+                <div class="regex-tester">
+                    <div class="input-group">
+                        <label for="regexPattern" class="input-label">Custom Regex Pattern:</label>
+                        <input type="text" id="regexPattern" class="regex-input" 
+                               value="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                               placeholder="Enter your regex pattern">
+                    </div>
+                    <div class="input-group">
+                        <label for="testEmail" class="input-label">Test Email:</label>
+                        <input type="text" id="testEmail" class="email-input" 
+                               placeholder="Enter email to test against pattern">
+                    </div>
+                    <div id="regexResult" class="regex-result"></div>
+                </div>
+            </section>
+
+            <!-- Validation History Section -->
+            <section class="validation-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Validation History</h2>
+                    <p>Recent validation results and statistics</p>
+                    <button id="clearHistory" class="btn btn-secondary">
+                        <i class="fas fa-trash"></i>
+                        Clear History
+                    </button>
+                </div>
+                
+                <div class="history-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalValidated">0</div>
+                        <div class="stat-label">Total Validated</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="validCount">0</div>
+                        <div class="stat-label">Valid Emails</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="invalidCount">0</div>
+                        <div class="stat-label">Invalid Emails</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="successRate">0%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+                
+                <div id="historyList" class="history-list">
+                    <div class="empty-history">
+                        <i class="fas fa-inbox"></i>
+                        <p>No validation history yet. Start validating emails to see results here.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <section class="info-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-info-circle"></i> About Email Validation</h2>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><i class="fas fa-shield-alt"></i> Why Validate?</h3>
+                        <p>Email validation prevents invalid data entry, reduces bounce rates, and improves user experience by catching errors early.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-cogs"></i> Regex Pattern</h3>
+                        <p>Our default pattern <code>^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$</code> ensures proper email format validation.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-rocket"></i> Performance</h3>
+                        <p>Regex validation is fast and lightweight, providing immediate feedback without server round trips.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-database"></i> Data Quality</h3>
+                        <p>Client-side validation improves data quality by filtering out obviously invalid addresses before processing.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Email Validator Pro. Built with modern web technologies and regex validation.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
